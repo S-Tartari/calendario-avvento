@@ -5,6 +5,9 @@
   const ULTIMO_GIORNO = 24;
   const MS_GIORNO = 24 * 60 * 60 * 1000;
 
+  // Caselle aperte in anticipo, prima del loro giorno (le altre seguono il calendario)
+  const APERTE_IN_ANTICIPO = [2];
+
   const el = {
     biglietto: document.getElementById("biglietto"),
     data: document.getElementById("biglietto-data"),
@@ -124,7 +127,7 @@
     extra.className = "casella-extra";
     extra.setAttribute("aria-hidden", "true");
 
-    if (giorno > sbloccato) {
+    if (giorno > sbloccato && !APERTE_IN_ANTICIPO.includes(giorno)) {
       btn.classList.add("chiusa");
       btn.setAttribute("aria-disabled", "true");
       btn.setAttribute("aria-label", "Giorno " + giorno + ", si apre " + ilGiorno(giorno));
